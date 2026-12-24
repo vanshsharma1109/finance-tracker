@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Balance this month: {{ totals.net|money }}</h1>
+<p>Income {{ totals.income|money }}, spending {{ totals.expense|money }}</p>
+
+<h2>Add a transaction</h2>
+<form class="row" method="post" action="{{ url_for('add') }}">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <label>Date <input type="date" name="day" value="{{ today }}" required></label>
+  <label>Type
+    <select name="kind" id="kind"><option value="expense">Expense</option><option value="income">Income</option></select>
+  </label>
+  <label>Category
+    <select name="category" id="category">
+      {% for kind, names in categories.items() %}{% for name in names %}
+      <option data-kind="{{ kind }}">{{ name }}</option>
+      {% endfor %}{% endfor %}
+    </select>
+  </label>
+  <label>Amount <input type="number" name="amount" step="0.01" min="0.01" required></label>
+  <label>Note <input name="note" maxlength="100"></label>
+  <button>Add transaction</button>
+</form>
+
+<div class="scroll">
+<table>
+  <tr><th>Date</th><th>Category</th><th>Note</th><th class="num">Amount</th><th></th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.day }}</td><td>{{ r.category }}</td><td>{{ r.note }}</td>
+    <td class="num {{ r.kind }}">{{ '+' if r.kind == 'income' else '-' }}{{ r.amount|money }}</td>
+    <td>
+      <a href="{{ url_for('edit', row_id=r.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete', row_id=r.id) }}">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <input type="hidden" name="month" value="{{ month }}">
+        <button class="plain">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">Nothing recorded for this month. Add your first transaction above.</td></tr>
+  {% endfor %}
+</table>
+</div>
+
+<script>
+  // Only offer categories that belong to the chosen type.
+  const kind = document.getElementById("kind");
+  const category = document.getElementById("category");
+  const all = [...category.options];
+  function filterCategories() {
+    category.replaceChildren(...all.filter(o => o.dataset.kind === kind.value));
+  }
+  kind.addEventListener("change", filterCategories);
+  filterCategories();
+</script>
+{% endblock %}

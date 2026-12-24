@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Budgets</h1>
+<form class="row" method="post">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <label>Category
+    <select name="category">{% for name in categories.expense %}<option>{{ name }}</option>{% endfor %}</select>
+  </label>
+  <label>Monthly limit <input type="number" name="amount" step="0.01" min="0.01" required></label>
+  <button>Save budget</button>
+</form>
+
+{% for b in items %}
+  {% set used = spent.get(b.category, 0) %}
+  <p>
+    <b>{{ b.category }}</b>: {{ used|money }} of {{ b.amount|money }}
+    {% if used > b.amount %}<span class="expense">(over by {{ (used - b.amount)|money }})</span>
+    {% else %}({{ (b.amount - used)|money }} left){% endif %}
+    <progress class="{{ 'over' if used > b.amount }}" value="{{ used }}" max="{{ b.amount }}"></progress>
+  </p>
+{% else %}
+  <p>No budgets for this month yet. Set a limit above.</p>
+{% endfor %}
+{% endblock %}

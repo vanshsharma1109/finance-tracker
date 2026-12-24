@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <strong>Finance tracker</strong>
+    <a href="{{ url_for('dashboard', month=month) }}">Transactions</a>
+    <a href="{{ url_for('budgets', month=month) }}">Budgets</a>
+    <a href="{{ url_for('reports', month=month) }}">Reports</a>
+  </nav>
+  <main>
+    <form class="row">
+      <label>Month <input type="month" name="month" value="{{ month }}"></label>
+      <button>Show</button>
+    </form>
+    {% for message in get_flashed_messages() %}<p class="flash" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

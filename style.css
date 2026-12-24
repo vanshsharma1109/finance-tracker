@@ -1,0 +1,23 @@
+/* A paper ledger: green ruled lines, blue-black ink, red for spending. */
+:root { --paper: #f6faf5; --ink: #152a45; --rule: #b9d6c0; --green: #1d6b47; --red: #a8322d; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 Georgia, serif; }
+nav { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 1rem; border-bottom: 3px double var(--green); }
+nav strong { margin-right: auto; }
+a { color: var(--green); }
+main { max-width: 56rem; margin: auto; padding: 1rem; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: 1rem 0; }
+label { display: grid; font-size: .9rem; }
+input, select, button { font: inherit; padding: .35rem .5rem; border: 1px solid var(--green); background: white; color: var(--ink); }
+button { background: var(--green); color: white; cursor: pointer; }
+button.plain { background: none; color: var(--red); border: 0; text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--rule); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.income { color: var(--green); }
+.expense { color: var(--red); }
+.flash { border-left: 4px solid var(--green); padding-left: .75rem; }
+progress { display: block; width: 100%; accent-color: var(--green); }
+progress.over { accent-color: var(--red); }

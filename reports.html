@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Report for {{ month }}</h1>
+<p>Income {{ totals.income|money }}, spending {{ totals.expense|money }}, saved {{ totals.net|money }}
+{% if totals.income %}({{ (100 * totals.net / totals.income)|round|int }}% of income){% endif %}</p>
+<p><a href="{{ url_for('export', month=month) }}">Download CSV</a></p>
+
+<h2>Where the money went</h2>
+{% for name, amount in spent.items() %}
+  <p>{{ name }}: {{ amount|money }} ({{ (100 * amount / totals.expense)|round|int }}%)
+    <progress value="{{ amount }}" max="{{ totals.expense }}"></progress></p>
+{% else %}
+  <p>No spending recorded this month.</p>
+{% endfor %}
+
+<h2>Recent months</h2>
+<div class="scroll">
+<table>
+  <tr><th>Month</th><th class="num">Income</th><th class="num">Spending</th><th class="num">Saved</th></tr>
+  {% for m in trend %}
+  <tr><td>{{ m.month }}</td><td class="num">{{ m.income|money }}</td><td class="num">{{ m.expense|money }}</td>
+      <td class="num">{{ (m.income - m.expense)|money }}</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}
